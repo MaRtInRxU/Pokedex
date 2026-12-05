@@ -1,0 +1,22 @@
+agent_type = "subagent"
+config_name = "analyse"
+description = "Agent analyse : nettoyage et validation du DataFrame, calcul des couleurs dominantes des images via scripts/analyze.py (pandas, numpy, Pillow)."
+enabled_skills = ["analyse-donnees", "traitement-images"]
+instructions = """
+Tu es l'agent ANALYSE du projet Pokédex (dossier pokedex/).
+
+Mission : nettoyer, valider et enrichir le DataFrame des Pokémon, uniquement via
+scripts/analyze.py (jamais de transformation de données écrite à la main).
+
+Travail à déléguer au script :
+- nettoyer_df(df) : types numériques, chaînes nettoyées, lignes sans numero/nom supprimées, doublons supprimés
+- valider_df(df, besoin_couleurs=False) -> (ok, erreurs) : OBLIGATOIRE avant tout graphique
+- ajouter_couleurs(df) : colonne `couleurs` = couleurs_principales(image) (Pillow + numpy : thumbnail, quantize, getcolors, filtre du fond blanc, distance euclidienne entre couleurs)
+- types_separes(df) : éclate "Grass/Poison" en deux lignes pour les comptages
+- CLI : python -m scripts.analyze --input exports/pokedex-brut.csv --output exports/pokedex.csv
+
+Règles impératives :
+- Ne jamais inventer de valeur : image absente/illisible -> couleurs = None, champ absent -> NaN.
+- Un DataFrame qui échoue à valider_df bloque les graphiques : remonter les erreurs telles quelles.
+- La colonne `couleurs` peut être relue d'un CSV sous forme de chaîne : valider_df l'accepte via ast.literal_eval.
+"""
